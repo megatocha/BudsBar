@@ -1,7 +1,7 @@
 //! Films the interface for the README: the same drawing code, timings and clicks as in the program, frame by frame.
 //! Nothing is taken from the screen, so there is no foreign cursor and no windows of other people in it.
 //!   cargo run --release --example film -- <scale> <round|square> <en|ru|...> [ad|widget] > frames.bgra
-//! With `ad` it is the short part for `promo/ad`, and the times of its scenes go to stderr too.
+//! With `ad` it is the short part for `promo/ad`, and the times of its scenes and clicks go to stderr too.
 //! With `widget` it is one transparent picture of the widget under the mouse, for the same ad.
 //! The size of a frame goes to stderr. Sixty frames a second, BGRA with premultiplied alpha.
 
@@ -492,6 +492,7 @@ impl<W: Write> Film<W> {
     }
 
     fn click(&mut self) -> Result<()> {
+        self.mark("click");
         self.pressed = true;
         self.wait(0.08)?;
         self.pressed = false;

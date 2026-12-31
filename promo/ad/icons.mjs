@@ -1,5 +1,6 @@
 // Takes the icons of the Windows settings from the Windows it runs on. They belong to Microsoft, so the repository has none of them.
 //   node promo/ad/icons.mjs <folder>
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -25,3 +26,4 @@ if (names.size) throw new Error(`This Windows has other icons, not found: ${[...
 copyFileSync(join(settings, 'SystemSettings/Assets/Fonts/SettingsIcons.ttf'), join(folder, 'settings.ttf'));
 copyFileSync(join(windows, 'ImmersiveControlPanel/images/logo.targetsize-256.png'), join(folder, 'gear.png'));
 copyFileSync(join(windows, 'Web/Wallpaper/Windows/img19.jpg'), join(folder, 'wallpaper.jpg'));
+execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(import.meta.dirname, 'apps.ps1'), folder], { stdio: 'inherit' });

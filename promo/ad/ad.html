@@ -34,36 +34,37 @@
   #ui #widget { left: 50%; top: 977px; width: auto; height: 115.2px; transform: translateX(-50%); }
 
   /* The settings of Windows, drawn by settings.js as fast as the real ones load. */
-  #settings { position: absolute; left: 13px; top: 560px; width: 1054px; height: 1020px; border-radius: 16px; overflow: hidden; }
-  #real { position: absolute; left: -13px; top: 0; width: 1080px; height: 1032px; transform-origin: 452px 215px; }
+  #settings { position: absolute; left: 13px; top: 530px; width: 1054px; height: 1092px; border-radius: 16px; overflow: hidden; }
+  #real { position: absolute; left: -13px; top: 0; width: 1080px; height: 1092px; transform-origin: 452px 215px; }
   #mouse { position: absolute; width: 46px; transform-origin: 0 0; }
   .mark { display: block; margin: 0 auto; }
 </style>
 <body>
-<div class="scene" data-t="0 2.7">
+<div class="scene" data-t="0 3">
   <div class="at" style="top:610px" data-in="-1">Galaxy Buds Client is</div>
   <div class="at huge" style="top:760px" id="count">199 MB</div>
   <div class="at note" style="top:1070px" data-in=".9">Version 6.0.0 for Windows, one portable exe</div>
 </div>
-<div class="scene" data-t="2.7 4.6"><div class="at" style="top:830px" data-in="0">All that to see<br>a battery?</div></div>
-<div class="scene" data-t="4.6 9.6">
-  <div class="at" style="top:300px" data-in="0">Tired of opening<br>settings, too?</div>
+<div class="scene" data-t="3 5.25"><div class="at" style="top:830px" data-in="0">All that to see<br>a battery?</div></div>
+<div class="scene" data-t="5.25 12">
+  <div class="at" style="top:270px" data-in="0">Tired of opening<br>settings, too?</div>
   <div id="settings"><div id="real"><svg id="mouse" viewBox="0 0 14 18"><path d="M2.5 2.5v11.4l3.1-2.6 4.7-1.3z" fill="#f9f9f9" stroke="#000" stroke-width="4.6" stroke-linejoin="round" opacity=".9"/><path d="M2.5 2.5v11.4l3.1-2.6 4.7-1.3z" fill="#f9f9f9" stroke="#f9f9f9" stroke-width="2.6" stroke-linejoin="round"/></svg></div></div>
+  <div class="at" id="clicks" style="top:1672px;font-size:60px"></div>
 </div>
-<div class="scene" data-t="9.6 11.8"><div class="at" style="top:820px;font-size:96px" data-in="0">So me and Claude<br><span class="green">built my own.</span></div></div>
-<div class="scene" data-t="11.8 14.1">
+<div class="scene" data-t="12 14.25"><div class="at" style="top:820px;font-size:96px" data-in="0">So me and Claude<br><span class="green">built my own.</span></div></div>
+<div class="scene" data-t="14.25 17.25">
   <div class="at" style="top:600px" data-pop="0"><img class="mark" src="../../assets/logo.png" width="230"></div>
   <div class="at" style="top:880px;font-size:112px" data-in=".12">Meet BudsBar.</div>
   <div class="at sub" style="top:1040px" data-in=".55">Headphone battery on the taskbar</div>
 </div>
-<div class="scene" id="live" data-t="14.1 27.6">
+<div class="scene" id="live" data-t="17.25 30.75">
   <div id="ui"><div class="band" id="strip"></div><img id="frame" style="top:0"><img id="band" style="top:977px" src="frames/band.png"><img id="widget" src="frames/widget.png"></div>
 </div>
-<div class="scene" data-t="14.1 16.5"><div class="at" style="top:560px" data-in=".1">Percent and time left.</div></div>
-<div class="scene" data-t="16.9 19.15"><div class="at" style="top:250px;font-size:76px" data-in="0">Both earbuds and the case.</div></div>
-<div class="scene" data-t="19.15 23.8"><div class="at" style="top:250px;font-size:76px" data-in="0">How long every 10% lasts.</div></div>
-<div class="scene" data-t="23.8 27.6"><div class="at" style="top:250px;font-size:76px" data-in="0">155 headphone models.</div></div>
-<div class="scene" data-t="27.6 31.4">
+<div class="scene" data-t="17.25 19.65"><div class="at" style="top:560px" data-in=".1">Percent and time left.</div></div>
+<div class="scene" data-t="20.05 22.3"><div class="at" style="top:250px;font-size:76px" data-in="0">Both earbuds and the case.</div></div>
+<div class="scene" data-t="22.3 26.95"><div class="at" style="top:250px;font-size:76px" data-in="0">How long every 10% lasts.</div></div>
+<div class="scene" data-t="26.95 30.75"><div class="at" style="top:250px;font-size:76px" data-in="0">155 headphone models.</div></div>
+<div class="scene" data-t="30.75 34.5">
   <div class="at big green" style="top:420px" data-in="0">238x</div>
   <div class="at" style="top:740px;font-size:66px" data-in=".15">smaller than Galaxy Buds Client</div>
   <div class="bars" data-bars=".35">
@@ -73,7 +74,7 @@
   </div>
   <div class="at note" style="top:1440px" data-in=".7">File you download for Windows, from GitHub.<br>Both do more than battery.</div>
 </div>
-<div class="scene" data-t="31.4 35.2">
+<div class="scene" data-t="34.5 38.25">
   <div class="at big green" style="top:420px" data-in="0">58x</div>
   <div class="at" style="top:740px;font-size:66px" data-in=".15">less RAM than AirPodsDesktop</div>
   <div class="bars" data-bars=".35">
@@ -83,8 +84,8 @@
   </div>
   <div class="at note" style="top:1440px" data-in=".7">Running in the background, no window open.<br>Measured on my PC, as Task Manager shows it.</div>
 </div>
-<div class="scene" data-t="35.2 36.8"><div class="at" style="top:880px;font-size:104px" data-in="0">And it’s free.</div></div>
-<div class="scene" data-t="36.8 39.6">
+<div class="scene" data-t="38.25 39.75"><div class="at" style="top:880px;font-size:104px" data-in="0">And it’s free.</div></div>
+<div class="scene" data-t="39.75 43.5">
   <div class="at" style="top:600px" data-pop="0"><img class="mark" src="../../assets/logo.png" width="230"></div>
   <div class="at" style="top:880px;font-size:112px" data-in=".1">BudsBar</div>
   <div class="at sub" style="top:1040px" data-in=".35">Free on GitHub</div>
@@ -92,7 +93,8 @@
 </div>
 <script src="settings.js"></script>
 <script>
-const LENGTH = 39.6, UI_FROM = 16.35, UI_FRAMES = 706;
+// The cuts stand on the beats of the music, 0.75 seconds each: its drums enter with "Meet BudsBar", at 14.25. See sound.sh.
+const LENGTH = 43.5, SETTINGS_FROM = 5.25, LIVE_FROM = 17.25, UI_FROM = LIVE_FROM + 2.25, UI_FRAMES = 706;
 const $ = id => document.getElementById(id);
 const clamp = v => Math.min(1, Math.max(0, v));
 const out = v => 1 - (1 - clamp(v)) ** 4;
@@ -141,27 +143,37 @@ async function seek(t) {
       });
   }
   $('count').textContent = Math.round(199 * out((t + 0.12) / 1.1)) + ' MB';
-  settings(t - 4.6);
+  settings(t - SETTINGS_FROM);
   await live(t);
 }
 
-// The way to the charge: the settings load, then Bluetooth, then one number.
+// The way to the charge: Start, Settings, then they load, then Bluetooth, then one number.
+const CLICKS = [0.8, 1.75, 3.78];
+const PATH = [[0, 640, 600], [0.7, 452, 1066], [1.65, 498, 502], [2.7, 498, 502], [3.65, 232, 218], [3.95, 232, 218], [4.45, 540, 268]];
 function settings(t) {
-  if (t < 0 || t >= 5) return;
-  const go = both((t - 1.45) / 0.8), next = both((t - 2.55) / 0.5), near = both((t - 3) / 0.7);
-  $('mouse').style.left = mix(mix(760, 230, go), 540, next) + 'px';
-  $('mouse').style.top = mix(mix(700, 212, go), 262, next) + 'px';
-  $('mouse').style.opacity = clamp((t - 1.3) / 0.15);
-  $('mouse').style.transform = `scale(${1 / mix(1, 2.2, near)})`;
+  if (t < 0 || t >= 6.75) return;
+  const next = Math.max(1, PATH.findIndex(p => p[0] > t)), last = t >= PATH.at(-1)[0];
+  const [a, b] = last ? [PATH.at(-1), PATH.at(-1)] : [PATH[next - 1], PATH[next]];
+  const way = last ? 1 : both((t - a[0] - 0.1) / (b[0] - a[0] - 0.1)), near = both((t - 4.35) / 0.7);
+  const down = CLICKS.some(c => t >= c - 0.05 && t < c + 0.07);
+  $('mouse').style.left = mix(a[1], b[1], way) - 8 + 'px';
+  $('mouse').style.top = mix(a[2], b[2], way) - 8 + 'px';
+  $('mouse').style.transform = `scale(${(down ? 0.86 : 1) / mix(1, 2.2, near)})`;
   $('real').style.transform = `translate(${mix(0, 88, near)}px, ${mix(0, 230, near)}px) scale(${mix(1, 2.5, near)})`;
-  settingsFrame(Math.max(1, Math.floor((t - 0.3) * 60 + 1.001)), go > 0.97 && next < 0.2 ? 1 : -1);
+  $('settings').style.opacity = clamp(t / 0.15);
+  const done = CLICKS.filter(c => t >= c).length;
+  $('clicks').textContent = done ? `${done} click${done > 1 ? 's' : ''}` : '';
+  $('clicks').style.transform = `scale(${done ? mix(1.18, 1, out((t - CLICKS[done - 1]) / 0.3)) : 1})`;
+  desktopFrame(t, CLICKS, down);
+  // The recording that settings.js follows opens the window in its frame 9 and gets the click in its frame 122.
+  settingsFrame(Math.floor((t - 1.9) * 60 + 9.001), t > 3.55 ? 1 : -1);
 }
 
 let shown = -1;
 async function live(t) {
-  if (t < 14.1 || t >= 27.6) return;
+  if (t < LIVE_FROM || t >= LIVE_FROM + 13.5) return;
   // First the widget alone, as it looks under the mouse, then the camera moves away and the taskbar comes.
-  const away = both((t - 15.75) / 0.75), zoom = mix(3.35, 1, away);
+  const away = both((t - LIVE_FROM - 1.65) / 0.75), zoom = mix(3.35, 1, away);
   $('ui').style.transform = `translateY(${mix(-430, 0, away)}px) scale(${zoom})`;
   $('band').style.visibility = away < 1 ? 'inherit' : 'hidden';
   $('band').style.opacity = $('strip').style.opacity = $('frame').style.opacity = clamp(away / 0.45);

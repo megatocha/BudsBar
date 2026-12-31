@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Makes the vertical ad: dist/promotion/video/ad.mp4, 1080x1920, sixty frames a second, without sound.
+# Makes the vertical ad: dist/promotion/video/ad.mp4, 1080x1920, sixty frames a second, with music.
 #   promo/ad/render.sh          everything
 #   promo/ad/render.sh parts    only the pictures that ad.html needs, to look at it in a browser: ad.html?play
 # Needs ffmpeg, Node, Edge and Windows 11 24H2, whose icons it takes for the settings. The numbers of the comparison were measured by hand, see the notes in the page.
@@ -19,7 +19,9 @@ size=$("$film" 9 square en widget 2>&1 >/dev/null | sed -n 's/^widget //p' | tr 
 node "$here/icons.mjs" "$frames/icons"
 wait
 [ "${1:-}" = parts ] && exit
+"$here/sound.sh" "$frames/sound.wav" &
 node "$here/shoot.mjs" "$here/ad.html" "$frames/all" all
-ffmpeg -v error -y -framerate 60 -i "$frames/all/%05d.png" -vf "scale=out_color_matrix=bt709:out_range=tv" -c:v libx264 -preset medium \
-    -tune animation -crf 14 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart dist/promotion/video/ad.mp4
+wait $!
+ffmpeg -v error -y -framerate 60 -i "$frames/all/%05d.png" -i "$frames/sound.wav" -vf "scale=out_color_matrix=bt709:out_range=tv" -c:v libx264 -preset medium \
+    -tune animation -crf 14 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -movflags +faststart dist/promotion/video/ad.mp4
 rm -rf "$frames"

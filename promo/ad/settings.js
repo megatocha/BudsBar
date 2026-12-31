@@ -39,7 +39,20 @@
   #win .card > [data-go] { font-size: 12px; margin-left: 20px; }
   #win .tile { position: absolute; top: 113px; width: 218px; height: 221px; border-radius: 4px; background: #ffffff0d; box-shadow: 0 0 0 1px #0000001a; text-align: center; }
   #win .link { color: #99ebff; }
-  #win .page { position: absolute; inset: 0; }`;
+  #win .page { position: absolute; inset: 0; }
+  #desk { position: absolute; inset: 0; color: #fff; font: 400 12px/16px 'Segoe UI Variable Text', 'Segoe UI', sans-serif; letter-spacing: 0; }
+  #desk * { box-sizing: border-box; } #desk p { margin: 0; } #desk b { font-weight: 600; font-size: 14px; }
+  #desk > .paper { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+  #desk .g { font: normal 16px/1 SettingsIcons, 'Segoe Fluent Icons'; }
+  #desk .abs, #bar, #start { position: absolute; }
+  #bar { left: 0; right: 0; bottom: 0; height: 48px; background: #1c2130f2; border-top: 1px solid #ffffff14; }
+  #bar .app { position: absolute; top: 3px; width: 40px; height: 40px; border-radius: 4px; display: grid; place-items: center; }
+  #bar .app.lit { background: #ffffff14; } #bar .app img { width: 24px; height: 24px; }
+  #bar .app u { position: absolute; bottom: 0; left: 12px; width: 16px; height: 3px; border-radius: 2px; background: #4cc2ff; }
+  #start { left: 220px; bottom: 60px; width: 640px; height: 712px; border-radius: 8px; background: #20242ffa; box-shadow: 0 0 0 1px #ffffff1c, 0 16px 32px #0008; }
+  #start .pin { position: absolute; width: 96px; height: 84px; border-radius: 4px; text-align: center; padding-top: 14px; }
+  #start .pin.lit { background: #ffffff12; } #start .pin img { width: 32px; height: 32px; display: block; margin: 0 auto 8px; }
+  #start .small { background: #ffffff10; border-radius: 4px; padding: 4px 10px; box-shadow: 0 0 0 1px #ffffff12; }`;
   document.head.append(style);
 
   document.getElementById('real').insertAdjacentHTML('afterbegin', `<div id="win"><div class="mica"></div>
@@ -78,6 +91,44 @@
     <img data-p="gear" src="frames/icons/gear.png" style="position:absolute;left:471px;top:448px;width:96px">
     <div data-p="buttons" class="abs" style="right:17px;top:12px;font-size:0">${['E921', 'E922', 'E8BB'].map(c => g(c, 'style="display:inline-block;font-size:10px;width:10px;margin-left:36px"')).join('')}</div>
   </div>`);
+
+  const pins = [['edge', 'Edge'], ['explorer', 'File Explorer'], ['settings', 'Settings'], ['store', 'Microsoft Store'], ['calculator', 'Calculator'],
+    ['notepad', 'Notepad'], ['snipping', 'Snipping Tool'], ['terminal', 'Terminal'], ['security', 'Windows Security'], ['panel', 'Control Panel'],
+    ['started', 'Get Started'], ['backup', 'Windows Backup']];
+  const logo = '<svg width="24" height="24" viewBox="0 0 24 24" fill="#4cc2ff"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>';
+  const bar = [logo, g('E721', 'style="font-size:20px"'), icon('explorer'), icon('edge'), icon('store'), icon('settings') + '<u></u>'];
+  document.getElementById('real').insertAdjacentHTML('afterbegin', `<div id="desk"><img class="paper" src="frames/icons/wallpaper.jpg">
+    <div id="start">
+      <div class="abs" style="left:32px;right:32px;top:32px;height:36px;border-radius:18px;background:#0003;box-shadow:0 0 0 1px #ffffff1a;padding:10px 0 0 44px;color:#cfcfd2">
+        ${g('E721', 'style="position:absolute;left:16px;top:10px"')}Search for apps, settings, and documents</div>
+      <b class="abs" style="left:64px;top:96px">Pinned</b><div class="abs small" style="right:64px;top:92px">All &nbsp;${g('E76C', 'style="font-size:8px"')}</div>
+      ${pins.map(([i, name], n) => `<div class="pin" style="left:${32 + n % 6 * 96}px;top:${132 + (n / 6 | 0) * 84}px">${icon(i)}${name}</div>`).join('')}
+      <b class="abs" style="left:64px;top:420px">Recommended</b>
+      <p class="abs" style="left:64px;right:64px;top:456px;color:#cfcfd2">To show your recent files and new apps, turn them on in Settings.</p>
+      <div class="abs" style="left:0;right:0;bottom:0;height:64px;border-radius:0 0 8px 8px;background:#0003;border-top:1px solid #ffffff10">
+        <div class="abs" style="left:64px;top:16px;width:32px;height:32px;border-radius:50%;background:#f9f9f9;color:#8b8b8b;display:grid;place-items:center">${g('E77B')}</div>
+        <span class="abs" style="left:108px;top:24px">User</span>${g('E7E8', 'style="position:absolute;right:68px;top:24px"')}</div>
+    </div>
+    <div id="bar">${bar.map(a => `<div class="app">${a}</div>`).join('')}
+      <div class="abs" style="right:28px;top:7px;text-align:right">9:40 PM<br>12/31/2026</div>
+      <div class="abs" style="right:112px;top:15px;display:flex;gap:9px">${g('E701')}${g('E767')}</div></div></div>`);
+
+  const start = document.getElementById('start'), apps = [...document.querySelectorAll('#bar .app')], pin = start.querySelectorAll('.pin')[2];
+  const ease = v => 1 - (1 - Math.min(1, Math.max(0, v))) ** 3;
+  // The desktop, t seconds after it is seen. The clicks open Start, then Settings.
+  window.desktopFrame = (t, [first, second], down) => {
+    const open = t < second ? ease((t - first) / 0.25) : 1 - ease((t - second - 0.05) / 0.12);
+    start.style.opacity = Math.min(1, open * 1.6);
+    start.style.transform = `translateY(${(1 - open) * 90}px)`;
+    const run = ease((t - second - 0.1) / 0.2);
+    apps.forEach((app, i) => {
+      app.style.left = `${432 + i * 44 - run * 22}px`;
+      app.style.opacity = i === 5 ? run : 1;
+      app.className = i === 0 && t > first - 0.15 && t < second || i === 5 && run ? 'app lit' : 'app';
+    });
+    pin.className = t > second - 0.2 ? 'pin lit' : 'pin';
+    pin.querySelector('img').style.transform = down && t > second - 0.1 ? 'scale(.85)' : '';
+  };
 
   const win = document.getElementById('win');
   const p = Object.fromEntries([...win.querySelectorAll('[data-p]')].map(el => [el.dataset.p, el]));
