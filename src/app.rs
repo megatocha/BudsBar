@@ -700,8 +700,9 @@ impl App {
 
     fn neighbors_changed(&mut self) {
         let answer = self.neighbors.answers().last();
-        if let Some(buttons) = answer.map(|a| a.buttons).filter(|b| *b != self.buttons) {
-            self.buttons = buttons;
+        let moved = answer.is_some_and(|a| std::mem::replace(&mut self.buttons, a.buttons.clone()) != a.buttons);
+        // A stranger doesn't tell that it has come.
+        if self.taskbar.is_some_and(|bar| self.meet_guests(&bar)) || moved {
             self.layout_widget();
         }
     }
@@ -734,12 +735,15 @@ impl App {
         let lengths = FITS.map(|fit| (ui::widget_length(&self.gfx, &self.view, look, fit) * bar.scale).ceil() as i32);
         let (margin, spare) = ((4.0 * bar.scale) as i32, (44.0 * bar.scale) as i32);
         self.meet_guests(&bar);
-        // Only those who can step aside in their turn: others may cover the whole taskbar with an invisible window.
+        // Only those who can step aside in their turn. Strangers by the clock go around us themselves.
         let earlier = |g: &&Guest| g.rank.is_some() && g.earlier(self.store.settings.order, widget);
         let earlier: Vec<_> = self.guests.iter().filter(earlier).copied().collect();
         let all = neighbors::among(&self.buttons, &earlier, spare);
         let (fit, end) = match self.store.settings.corner {
-            true => neighbors::far_slot(&all, bar.tray_at, &lengths, margin, spare),
+            true => {
+                let spot = neighbors::far_slot(&all, bar.tray_at, &lengths, margin, spare);
+                clear_of(&self.guests, &all, bar.tray_at, spot, &lengths, margin)
+            }
             false => neighbors::slot(&all, bar.tray_at, &lengths, margin),
         };
         self.fit = FITS[fit];
@@ -1374,6 +1378,48 @@ fn look(bar: &Taskbar) -> Bar {
 const WIDGET_CLASS: PCWSTR = w!("BudsBar.Widget");
 const FLYOUT_CLASS: PCWSTR = w!("BudsBar.Flyout");
 
+/// Moves or shortens the widget at the far end so that it doesn't cover strangers: the row that grows from the clock
+/// doesn't see it there. It never joins that row because of them: they would make room there, the far end would
+/// get free, and everybody would jump back and forth. `spot` is the look and the end from `far_slot`.
+fn clear_of(
+    guests: &[Guest],
+    taken: &[Button],
+    tray_at: i32,
+    spot: (usize, i32),
+    lengths: &[i32],
+    margin: i32,
+) -> (usize, i32) {
+    let (start, end) = (spot.1 - lengths[spot.0], spot.1);
+    // An invisible window over much of the taskbar is not a widget.
+    let widest = tray_at / 3;
+    let widgets = || guests.iter().filter(|g| g.end - g.start <= widest);
+    let covers = widgets().any(|g| g.rank.is_none() && g.start < end && start < g.end);
+    if !covers || spot == neighbors::slot(taken, tray_at, lengths, margin) {
+        return spot;
+    }
+    let from = taken.iter().filter(|b| b.start < start).map(|b| b.end).fold(0, i32::max);
+    let until = taken.iter().filter(|b| b.start >= end).map(|b| b.start).fold(tray_at, i32::min);
+    // Those that stand at this end and come later make room themselves.
+    let stays = |g: &&Guest| g.rank.is_none_or(|rank| !rank.corner) && from < g.end && g.start < until;
+    let mut stops: Vec<_> = widgets().filter(stays).map(|g| (g.start, g.end)).collect();
+    stops.push((until, until));
+    stops.sort();
+    let mut free = from;
+    for (stop, next) in stops {
+        // Behind a stranger on the way to the clock, a gap where a widget would fit is most likely a place in the row
+        // that is about to close, or is taken by a window floating over the taskbar, which is not among the guests.
+        let row = if free > from && until == tray_at { widest } else { 0 };
+        let fits = |length: &i32| stop - free >= length + 2 * margin + row;
+        if let Some(fit) = (spot.0..lengths.len()).find(|fit| fits(&lengths[*fit])) {
+            let length = lengths[fit];
+            return (fit, start.clamp(free + margin, stop - margin - length) + length);
+        }
+        free = free.max(next);
+    }
+    let last = lengths.len() - 1;
+    (last, from + margin + lengths[last])
+}
+
 unsafe extern "system" fn on_shell_moved(_: HWINEVENTHOOK, _: u32, window: HWND, object: i32, _: i32, _: u32, _: u32) {
     if object != OBJID_WINDOW.0 {
         return;
@@ -1554,4 +1600,38 @@ unsafe extern "system" fn flyout_proc(window: HWND, msg: u32, wparam: WPARAM, lp
         _ => {}
     }
     unsafe { DefWindowProcW(window, msg, wparam, lparam) }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const SIZES: [i32; 3] = [100, 70, 38];
+
+    /// Apps from the edge up to `apps`, the clock at 1600.
+    fn place(apps: i32, strangers: &[(i32, i32)]) -> (usize, i32) {
+        let taken = [Button { start: 0, end: apps, app: true }];
+        let guest = |&(start, end): &(i32, i32)| Guest { window: 1, process: 1, thread: 1, start, end, rank: None };
+        let strangers: Vec<_> = strangers.iter().map(guest).collect();
+        let spot = neighbors::far_slot(&taken, 1600, &SIZES, 4, 44);
+        clear_of(&strangers, &taken, 1600, spot, &SIZES, 4)
+    }
+
+    #[test]
+    fn keeps_clear_of_strangers_at_the_far_end() {
+        assert_eq!(place(500, &[]), (0, 644));
+        assert_eq!(place(500, &[(900, 1200)]), (0, 644), "far away");
+        assert_eq!(place(500, &[(0, 1600)]), (0, 644), "an invisible window over the whole taskbar");
+        assert_eq!(place(500, &[(620, 900)]), (0, 616), "gives up the room for one more button first");
+        assert_eq!(place(500, &[(590, 900)]), (1, 586), "then gets shorter");
+        assert_eq!(place(500, &[(510, 700)]), (0, 804), "goes behind one that stands by the apps");
+    }
+
+    #[test]
+    fn does_not_leave_for_the_clock_because_of_strangers() {
+        assert_eq!(place(1000, &[(1020, 1300), (1300, 1600)]), (2, 1042), "no room at all");
+        assert_eq!(place(1000, &[(1020, 1300), (1300, 1450)]), (2, 1042), "a gap in the row by the clock");
+        // Apps leave no room at the far end, so it stands by the clock, and there strangers go around it.
+        assert_eq!(place(1490, &[(1500, 1590)]), (0, 1600));
+    }
 }

@@ -6,6 +6,7 @@ Versions follow [Semantic Versioning](https://semver.org). What users will notic
 
 - 155 popular models have a picture of their own on the taskbar and in the window, and so do their cases: Galaxy Buds, AirPods, Beats, Sony, Pixel Buds, Nothing, JBL, Bose, Sennheiser, Marshall, Soundcore, Huawei, Shokz, gaming headsets and others. [The whole list](docs/headphones.md). They follow photos and have not been compared with the real headphones, except Galaxy Buds2 Pro.
 - The common picture of earbuds with stems has changed: it now has a tip, and the stems stand closer to the middle.
+- At the far end of a crowded taskbar the widget no longer covers the widgets of other programs, such as Barograph: it moves closer to the apps or gets shorter. When there is no room even for the icon, the icon still covers a part of the neighbor.
 
 ## 0.7.3 - 2026-12-30
 
