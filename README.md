@@ -71,7 +71,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/headphones/all-dark.png">
-    <img src="docs/images/headphones/all-light.png" width="840" alt="24 of the models BudsBar draws, from Galaxy Buds2 Pro to BlackShark V2 Pro">
+    <img src="docs/images/headphones/all-light.png" width="840" alt="12 of the models BudsBar draws, from AirPods Pro 3 to Marshall Major V">
   </picture>
 </p>
 

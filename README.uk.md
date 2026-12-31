@@ -71,7 +71,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/headphones/all-dark.png">
-    <img src="docs/images/headphones/all-light.png" width="840" alt="24 моделі з тих, що малює BudsBar, від Galaxy Buds2 Pro до BlackShark V2 Pro">
+    <img src="docs/images/headphones/all-light.png" width="840" alt="12 моделей з тих, що малює BudsBar, від AirPods Pro 3 до Marshall Major V">
   </picture>
 </p>
 

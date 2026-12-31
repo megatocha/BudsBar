@@ -57,42 +57,27 @@ fn small(gfx: &Gfx, look: &'static Look, ink: Color) -> Result<Canvas> {
 const WIDTH: f32 = 120.0;
 const HEIGHT: f32 = 40.0;
 
-/// Some of the best known ones side by side, for the README.
+/// Some of the best known ones side by side, for the README. Few of them, each with a shape one can tell at a glance.
 fn showcase(gfx: &Gfx, ink: Color) -> Result<Canvas> {
     const SCALE: f32 = 2.0;
-    const CELL: (f32, f32) = (140.0, 104.0);
-    const ROWS: [[(&Look, &str); 6]; 4] = [
+    const CELL: (f32, f32) = (140.0, 116.0);
+    const K: f32 = 3.4;
+    const ROWS: [[(&Look, &str); 6]; 2] = [
         [
-            (&art::BUDS2_PRO, "Galaxy Buds2 Pro"),
-            (&art::BUDS3_PRO, "Galaxy Buds3 Pro"),
-            (&art::BUDS4, "Galaxy Buds4"),
-            (&art::BUDS_LIVE, "Galaxy Buds Live"),
             (&art::AIRPODS_PRO_3, "AirPods Pro 3"),
             (&art::AIRPODS_MAX, "AirPods Max"),
-        ],
-        [
+            (&art::BUDS2_PRO, "Galaxy Buds2 Pro"),
+            (&art::BUDS_LIVE, "Galaxy Buds Live"),
             (&art::WF_XM5, "WF-1000XM5"),
             (&art::WH_XM5, "WH-1000XM5"),
-            (&art::LINKBUDS, "LinkBuds"),
+        ],
+        [
             (&art::NOTHING_EAR, "Nothing Ear"),
             (&art::NOTHING_HEADPHONE, "Nothing Headphone (1)"),
-            (&art::PIXEL_BUDS_PRO, "Pixel Buds Pro 2"),
-        ],
-        [
-            (&art::BEATS_FIT_PRO, "Beats Fit Pro"),
             (&art::POWERBEATS, "Powerbeats Pro 2"),
+            (&art::FREECLIP, "HUAWEI FreeClip"),
             (&art::BOSE_EARBUDS, "Bose QC Ultra Earbuds"),
             (&art::MARSHALL_MAJOR, "Marshall Major V"),
-            (&art::MARSHALL_MOTIF, "Marshall Motif II"),
-            (&art::MOMENTUM, "MOMENTUM 4"),
-        ],
-        [
-            (&art::JBL_BEAM, "JBL Tune Beam"),
-            (&art::FREECLIP, "HUAWEI FreeClip"),
-            (&art::TECHNICS, "Technics AZ100"),
-            (&art::OPEN_HOOK, "Shokz OpenFit"),
-            (&art::ARCTIS, "Arctis Nova"),
-            (&art::BLACKSHARK, "BlackShark V2 Pro"),
         ],
     ];
     let size = |v: f32| (v * SCALE) as i32;
@@ -102,8 +87,8 @@ fn showcase(gfx: &Gfx, ink: Color) -> Result<Canvas> {
         for (row, cells) in ROWS.into_iter().enumerate() {
             for (column, (look, name)) in cells.into_iter().enumerate() {
                 let (middle, y) = ((column as f32 + 0.5) * CELL.0, row as f32 * CELL.1);
-                icons::whole(c, look, (middle - icons::whole_width(look) * 1.5, y + 10.0), 3.0, [fill; 2]);
-                c.text(name, Font::text(12.0), middle, y + 80.0, Align::Center, ink.fade(0.75));
+                icons::whole(c, look, (middle - icons::whole_width(look) * K / 2.0, y + 10.0), K, [fill; 2]);
+                c.text(name, Font::text(12.0), middle, y + 87.0, Align::Center, ink.fade(0.75));
             }
         }
     });
