@@ -61,7 +61,7 @@
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/linkbuds.png"><img src="images/headphones/light/linkbuds.png" width="120" height="40" alt=""></picture> | Sony LinkBuds<br>Sony LinkBuds Open |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/linkbuds-s.png"><img src="images/headphones/light/linkbuds-s.png" width="120" height="40" alt=""></picture> | Sony LinkBuds S |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/linkbuds-fit.png"><img src="images/headphones/light/linkbuds-fit.png" width="120" height="40" alt=""></picture> | Sony LinkBuds Fit |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/freeclip.png"><img src="images/headphones/light/freeclip.png" width="120" height="40" alt=""></picture> | Sony LinkBuds Clip |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/linkbuds-clip.png"><img src="images/headphones/light/linkbuds-clip.png" width="120" height="40" alt=""></picture> | Sony LinkBuds Clip |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/wh-1000xm6.png"><img src="images/headphones/light/wh-1000xm6.png" width="120" height="40" alt=""></picture> | Sony WH-1000XM6 |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/wh-1000xm5.png"><img src="images/headphones/light/wh-1000xm5.png" width="120" height="40" alt=""></picture> | Sony WH-1000XM5 |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/wh-1000xm4.png"><img src="images/headphones/light/wh-1000xm4.png" width="120" height="40" alt=""></picture> | Sony WH-1000XM4<br>Sony WH-1000XM3 |
@@ -80,19 +80,25 @@
 
 | Иконка | Модели |
 | --- | --- |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/nothing-ear.png"><img src="images/headphones/light/nothing-ear.png" width="120" height="40" alt=""></picture> | Nothing Ear (3)<br>Nothing Ear<br>Nothing Ear (a)<br>Nothing Ear (2)<br>Nothing ear (1) |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/open-hook.png"><img src="images/headphones/light/open-hook.png" width="120" height="40" alt=""></picture> | Nothing Ear (open) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/nothing-ear.png"><img src="images/headphones/light/nothing-ear.png" width="120" height="40" alt=""></picture> | Nothing Ear (3)<br>Nothing Ear<br>Nothing Ear (2)<br>Nothing ear (1) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/nothing-a.png"><img src="images/headphones/light/nothing-a.png" width="120" height="40" alt=""></picture> | Nothing Ear (a) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/nothing-open.png"><img src="images/headphones/light/nothing-open.png" width="120" height="40" alt=""></picture> | Nothing Ear (open) |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/nothing-headphone.png"><img src="images/headphones/light/nothing-headphone.png" width="120" height="40" alt=""></picture> | Nothing Headphone (1) |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/cmf-buds.png"><img src="images/headphones/light/cmf-buds.png" width="120" height="40" alt=""></picture> | CMF Buds<br>CMF Buds Pro<br>CMF Buds Pro 2 |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/cmf-buds.png"><img src="images/headphones/light/cmf-buds.png" width="120" height="40" alt=""></picture> | CMF Buds<br>CMF Buds Pro 2 |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/cmf-pro.png"><img src="images/headphones/light/cmf-pro.png" width="120" height="40" alt=""></picture> | CMF Buds Pro |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/cmf-headphone.png"><img src="images/headphones/light/cmf-headphone.png" width="120" height="40" alt=""></picture> | CMF Headphone Pro |
 
 ## JBL
 
 | Иконка | Модели |
 | --- | --- |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/jbl-flex.png"><img src="images/headphones/light/jbl-flex.png" width="120" height="40" alt=""></picture> | JBL Tour Pro 3<br>JBL Live Beam 3<br>JBL Live Flex<br>JBL Tune Flex<br>JBL Wave Flex<br>JBL Vibe Flex |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/jbl-tour-pro.png"><img src="images/headphones/light/jbl-tour-pro.png" width="120" height="40" alt=""></picture> | JBL Tour Pro 3 |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/jbl-screen.png"><img src="images/headphones/light/jbl-screen.png" width="120" height="40" alt=""></picture> | JBL Live Beam 3 |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/jbl-flex.png"><img src="images/headphones/light/jbl-flex.png" width="120" height="40" alt=""></picture> | JBL Live Flex<br>JBL Tune Flex<br>JBL Wave Flex<br>JBL Vibe Flex |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/jbl-beam.png"><img src="images/headphones/light/jbl-beam.png" width="120" height="40" alt=""></picture> | JBL Tune Beam<br>JBL Wave Beam<br>JBL Vibe Beam |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/jbl-buds.png"><img src="images/headphones/light/jbl-buds.png" width="120" height="40" alt=""></picture> | JBL Tune Buds<br>JBL Wave Buds<br>JBL Vibe Buds<br>JBL Live Buds 3 |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/jbl-buds.png"><img src="images/headphones/light/jbl-buds.png" width="120" height="40" alt=""></picture> | JBL Tune Buds |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/jbl-wave-buds.png"><img src="images/headphones/light/jbl-wave-buds.png" width="120" height="40" alt=""></picture> | JBL Wave Buds<br>JBL Vibe Buds |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/jbl-live-buds.png"><img src="images/headphones/light/jbl-live-buds.png" width="120" height="40" alt=""></picture> | JBL Live Buds 3 |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/jbl-tour-one.png"><img src="images/headphones/light/jbl-tour-one.png" width="120" height="40" alt=""></picture> | JBL Tour One M3<br>JBL Tour One M2 |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/jbl-live.png"><img src="images/headphones/light/jbl-live.png" width="120" height="40" alt=""></picture> | JBL Live 770NC<br>JBL Live 670NC |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/jbl-tune.png"><img src="images/headphones/light/jbl-tune.png" width="120" height="40" alt=""></picture> | JBL Tune 770NC<br>JBL Tune 720BT<br>JBL Tune 520BT<br>JBL Tune 510BT |
@@ -131,7 +137,7 @@
 | --- | --- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/soundcore.png"><img src="images/headphones/light/soundcore.png" width="120" height="40" alt=""></picture> | Soundcore Liberty 4 NC<br>Soundcore Liberty 4<br>Soundcore P40i |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/soundcore-a.png"><img src="images/headphones/light/soundcore-a.png" width="120" height="40" alt=""></picture> | Soundcore Space A40 |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/open-hook.png"><img src="images/headphones/light/open-hook.png" width="120" height="40" alt=""></picture> | Soundcore AeroFit |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/aerofit.png"><img src="images/headphones/light/aerofit.png" width="120" height="40" alt=""></picture> | Soundcore AeroFit |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/space-one.png"><img src="images/headphones/light/space-one.png" width="120" height="40" alt=""></picture> | Soundcore Space One |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/life-q.png"><img src="images/headphones/light/life-q.png" width="120" height="40" alt=""></picture> | Soundcore Life Q30<br>Soundcore Life Q35 |
 
@@ -141,15 +147,19 @@
 | --- | --- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/freebuds-pro.png"><img src="images/headphones/light/freebuds-pro.png" width="120" height="40" alt=""></picture> | HUAWEI FreeBuds Pro 4<br>HUAWEI FreeBuds Pro 3<br>HUAWEI FreeBuds Pro 2 |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/freebuds-5.png"><img src="images/headphones/light/freebuds-5.png" width="120" height="40" alt=""></picture> | HUAWEI FreeBuds 5 |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/freeclip.png"><img src="images/headphones/light/freeclip.png" width="120" height="40" alt=""></picture> | HUAWEI FreeClip<br>HUAWEI FreeClip 2 |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/freeclip.png"><img src="images/headphones/light/freeclip.png" width="120" height="40" alt=""></picture> | HUAWEI FreeClip |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/freeclip-2.png"><img src="images/headphones/light/freeclip-2.png" width="120" height="40" alt=""></picture> | HUAWEI FreeClip 2 |
 
 ## Xiaomi, OnePlus, OPPO, realme
 
 | Иконка | Модели |
 | --- | --- |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/redmi-buds.png"><img src="images/headphones/light/redmi-buds.png" width="120" height="40" alt=""></picture> | Redmi Buds 6 Pro<br>Redmi Buds 5 Pro<br>Xiaomi Buds 5 |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/oneplus-pro.png"><img src="images/headphones/light/oneplus-pro.png" width="120" height="40" alt=""></picture> | OnePlus Buds Pro 3<br>OnePlus Buds Pro 2 |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/pebble-buds.png"><img src="images/headphones/light/pebble-buds.png" width="120" height="40" alt=""></picture> | OnePlus Buds 4<br>OPPO Enco Air4<br>realme Buds Air7 |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/redmi-buds.png"><img src="images/headphones/light/redmi-buds.png" width="120" height="40" alt=""></picture> | Redmi Buds 6 Pro<br>Redmi Buds 5 Pro |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/xiaomi-buds.png"><img src="images/headphones/light/xiaomi-buds.png" width="120" height="40" alt=""></picture> | Xiaomi Buds 5 |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/oneplus-pro.png"><img src="images/headphones/light/oneplus-pro.png" width="120" height="40" alt=""></picture> | OnePlus Buds Pro 3 |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/oneplus-pro-2.png"><img src="images/headphones/light/oneplus-pro-2.png" width="120" height="40" alt=""></picture> | OnePlus Buds Pro 2 |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/pebble-buds.png"><img src="images/headphones/light/pebble-buds.png" width="120" height="40" alt=""></picture> | OnePlus Buds 4<br>OPPO Enco Air4 |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/realme-air.png"><img src="images/headphones/light/realme-air.png" width="120" height="40" alt=""></picture> | realme Buds Air7 |
 
 ## Jabra, Technics, EarFun, Skullcandy
 
@@ -158,7 +168,8 @@
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/jabra-elite.png"><img src="images/headphones/light/jabra-elite.png" width="120" height="40" alt=""></picture> | Jabra Elite 10<br>Jabra Elite 8 Active |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/technics.png"><img src="images/headphones/light/technics.png" width="120" height="40" alt=""></picture> | Technics EAH-AZ100<br>Technics EAH-AZ80<br>Technics EAH-AZ60 |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/earfun.png"><img src="images/headphones/light/earfun.png" width="120" height="40" alt=""></picture> | EarFun Air Pro 4 |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/dime.png"><img src="images/headphones/light/dime.png" width="120" height="40" alt=""></picture> | Skullcandy Dime<br>Dime Evo |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/dime.png"><img src="images/headphones/light/dime.png" width="120" height="40" alt=""></picture> | Skullcandy Dime |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/dime-evo.png"><img src="images/headphones/light/dime-evo.png" width="120" height="40" alt=""></picture> | Dime Evo |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="images/headphones/dark/crusher.png"><img src="images/headphones/light/crusher.png" width="120" height="40" alt=""></picture> | Skullcandy Crusher Evo |
 
 ## Shokz
