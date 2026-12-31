@@ -67,6 +67,21 @@
 
 Если какой-то антивирус ругается, выпуск остаётся зелёным с предупреждением, значок не меняется, а в итоге проверки написано, кто и на что. Если VirusTotal не ответил, выпуск тоже зелёный: запусти проверку вручную, такой запуск при сбое краснеет. На маленькие новые exe без подписи так бывает по ошибке: напиши этому антивирусу о ложном срабатывании и запусти проверку ещё раз. Галочка `anyway` ставит на значок то, что есть.
 
+### Жалоба в Microsoft
+
+Подавай её после каждого выпуска, на который ругается Microsoft: 0.5.0 так оправдали, но новые сборки проверяются заново. Агент делает всё сам, от человека нужны вход в аккаунт и капча.
+
+1. Открой <https://www.microsoft.com/en-us/wdsi/submissionhistory> и посмотри, что ответили на прошлые жалобы. Они хранятся 30 дней.
+2. Скачай `BudsBar.exe` из выпуска и сверь SHA-256. Проверь этот файл своим Defender: `MpCmdRun.exe -Scan -ScanType 3 -File <файл> -DisableRemediation`.
+3. Открой <https://www.microsoft.com/en-us/wdsi/filesubmission?persona=SoftwareDeveloper> и заполни:
+   - продукт: Microsoft Defender Antivirus (Windows 11);
+   - Company Name: `megatocha`, номера обращения нет;
+   - файл из выпуска, Incorrectly detected as malware/malicious;
+   - Detection name: имя с VirusTotal, Definition version: `(Get-MpComputerStatus).AntivirusSignatureVersion`;
+   - Additional information, по-английски: версия и что нашёл VirusTotal, номера прошлых жалоб и ответы на них, что это за программа и ссылка на код, что файл собирает GitHub и как это проверить, SHA-256, что программа обновляет сама себя и не подписана, что показал свой Defender. Пиши только то, что проверил.
+4. Нажми Continue, сверь данные. Капчу вводит человек, потом Submit.
+5. Когда ответят, запусти проверку VirusTotal ещё раз.
+
 ## Microsoft Store
 
 Один раз:
