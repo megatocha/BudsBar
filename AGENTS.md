@@ -14,6 +14,7 @@ cargo run --release --example looks                     # docs/headphones.md in 
 cargo run --example demo -- "Galaxy Buds2 Pro" 82 81 worn   # the real program with fake headphones
 ./build.ps1                         # tests and dist\BudsBar.exe
 bash docs/shoot.sh                  # all pictures and videos again; Git Bash, ffmpeg and Edge
+bash promo/ad/render.sh             # the vertical ad, dist/promotion/video/ad.mp4; also Node
 ```
 
 If cargo says `target tuple in channel name`, the toolchain is not installed yet. `build.ps1` installs it, or do it by hand:

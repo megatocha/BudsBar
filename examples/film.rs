@@ -1,6 +1,8 @@
 //! Films the interface for the README: the same drawing code, timings and clicks as in the program, frame by frame.
 //! Nothing is taken from the screen, so there is no foreign cursor and no windows of other people in it.
-//!   cargo run --release --example film -- <scale> <round|square> <en|ru|...> > frames.bgra
+//!   cargo run --release --example film -- <scale> <round|square> <en|ru|...> [ad|widget] > frames.bgra
+//! With `ad` it is the short part for `promo/ad`, and the times of its scenes go to stderr too.
+//! With `widget` it is one transparent picture of the widget under the mouse, for the same ad.
 //! The size of a frame goes to stderr. Sixty frames a second, BGRA with premultiplied alpha.
 
 mod shared;
@@ -174,8 +176,13 @@ fn main() -> Result<()> {
     let scale = args.next().and_then(|a| a.parse().ok()).unwrap_or(2.5);
     let round = args.next().is_none_or(|a| a != "square");
     let lang = args.next().map_or(Lang::ENGLISH, |tag| Lang::find(&tag).expect("a language from src/lang"));
+    let part = args.next();
     let mut film = Film::new(std::io::BufWriter::new(std::io::stdout().lock()), scale, round, lang)?;
-    film.play()
+    match part.as_deref() {
+        Some("ad") => film.play_ad(),
+        Some("widget") => film.shoot_widget(),
+        _ => film.play(),
+    }
 }
 
 fn pair(left: u8, right: u8, placement: Placement) -> Status {
@@ -351,6 +358,73 @@ impl<W: Write> Film<W> {
         self.wait(0.6)?;
         self.open.go(0.0, CLOSE_MS, self.now);
         self.wait(0.7)
+    }
+
+    /// Only what the ad shows: the window, the chart and other headphones.
+    fn play_ad(&mut self) -> Result<()> {
+        let start = self.cursor;
+        self.charge_of_ad();
+        self.mark("window");
+        self.wait(0.3)?;
+        self.move_to(self.middle_of_widget(), 0.45)?;
+        self.click()?;
+        self.wait(2.0)?;
+
+        self.mark("chart");
+        self.press(Action::OpenUsage)?;
+        self.wait(0.6)?;
+        self.point(Action::Band(9))?;
+        let end = self.center(Action::Band(0));
+        self.move_to(end, 1.4)?;
+        self.wait(1.0)?;
+        self.press(Action::Back)?;
+
+        self.mark("models");
+        self.move_to(start, 0.3)?;
+        for name in MODELS {
+            self.name = name;
+            self.refresh();
+            self.wait(0.42)?;
+        }
+        for name in ["WH-1000XM5", "Nothing Headphone (1)"] {
+            self.name = name;
+            self.status = Some(Status::whole(70));
+            self.refresh();
+            self.wait(0.6)?;
+        }
+        self.mark("end");
+        Ok(())
+    }
+
+    /// The same charge as Windows shows in promo/ad/settings.js.
+    fn charge_of_ad(&mut self) {
+        self.status = Some(pair(70, 68, Placement::Worn));
+        self.refresh();
+        self.was = None;
+    }
+
+    fn shoot_widget(&mut self) -> Result<()> {
+        self.charge_of_ad();
+        let bar = Bar { thickness: BAR, vertical: false };
+        let (s, theme) = (self.scale, Theme::new(true, None));
+        let length = ui::widget_length(&self.gfx, self.morph(), bar, Fit::Full);
+        let mut c = Canvas::new(&self.gfx, (length * s).ceil() as i32, (BAR * s).round() as i32, s)?;
+        let press = Press { hover: 1.0, down: 0.0 };
+        c.paint(NOTHING, |c| ui::widget(c, self.morph(), &theme, bar, Fit::Full, press));
+        let mut picture = Picture::from(&c);
+        // PNG wants colors that are not multiplied by the alpha.
+        for [b, g, r, a] in &mut picture.pixels {
+            for v in [b, g, r] {
+                *v = (*v as u32 * 255 / (*a).max(1) as u32).min(255) as u8;
+            }
+        }
+        eprintln!("widget {}x{}", picture.width, picture.height);
+        self.out.write_all(picture.pixels.as_flattened()).expect("somebody reads the picture");
+        Ok(())
+    }
+
+    fn mark(&self, scene: &str) {
+        eprintln!("{scene} {:.3}", self.now);
     }
 
     /// The charge goes down to this percent.
