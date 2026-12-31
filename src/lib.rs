@@ -1,6 +1,7 @@
 #![cfg(windows)]
 
 // Whatever a program at the taskbar needs is shared with QuickBar.
+pub use barkit::headphones::{self as icons, looks, models};
 pub use barkit::{anim, bluetooth, gfx, neighbors, radio, raster, shell, startup, theme, turn, update};
 
 /// Where updates come from. `build.ps1` marks the official builds.
@@ -15,11 +16,8 @@ pub mod app;
 pub mod catalog;
 pub mod forecast;
 pub mod history;
-pub mod icons;
 pub mod lang;
 pub mod link;
-pub mod looks;
-pub mod models;
 pub mod refill;
 pub mod report;
 pub mod settings;

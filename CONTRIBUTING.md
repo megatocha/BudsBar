@@ -60,12 +60,12 @@ How to photograph, so that the shape can be copied:
 
 Take the photos yourself, pictures from shops and reviews belong to somebody else. Look for a serial number before you send them: it is often printed inside the lid of the case or on the earbud, cover it with a piece of tape. The photos stay in the issue, only the drawing gets into the program.
 
-To draw it yourself, add the shape to `src/looks.rs`, the name to `src/models.rs` and to the list in `src/catalog.rs`. This makes a sheet with your picture, large and as small as on the taskbar, and without the folder it updates the list in `docs`:
+To draw it yourself, clone [barkit](https://github.com/megatocha/barkit) next to BudsBar: the pictures are shared with other programs and live there. Add the shape to `src/headphones/looks.rs` and the name to `src/headphones/models.rs` of barkit, and the name to the list in `src/catalog.rs` of BudsBar. The pictures need a pull request in barkit, the list needs one here. This makes a sheet with your picture, large and as small as on the taskbar, and without the folder it updates the list in `docs`:
 
-    cargo run --example looks -- pictures liberty
-    cargo run --release --example looks
+    cargo run --config "patch.'https://github.com/megatocha/barkit'.barkit.path='../barkit'" --example looks -- pictures liberty
+    cargo run --config "patch.'https://github.com/megatocha/barkit'.barkit.path='../barkit'" --release --example looks
 
-The program and its tests need Windows. To draw on a Mac or Linux, use the same sheet in Python 3. It also compares your pictures with the ones before and checks that they fill the cell; GitHub runs the tests when you open a pull request:
+The program and its tests need Windows. To draw on a Mac or Linux, use the same sheet in Python 3, from the folder of barkit. It also compares your pictures with the ones before and checks that they fill the cell; GitHub runs the tests when you open a pull request:
 
     python3 examples/looks.py pictures liberty
     python3 examples/looks.py changes --before origin/main
@@ -74,7 +74,7 @@ No logos in the pictures, and say in the pull request which photos you drew from
 
 ### The model itself
 
-A model that is shown with a wrong battery life is one line in `src/models.rs`. A brand with its own protocol is a new file in `src/sources`: it takes bytes and returns `Status`, and it needs a test with a recorded frame. Remove serial numbers and addresses from it.
+A model that is shown with a wrong battery life is one line in `src/headphones/models.rs` of barkit. A brand with its own protocol is a new file in `src/sources`: it takes bytes and returns `Status`, and it needs a test with a recorded frame. Remove serial numbers and addresses from it.
 
 ## Checking the forecast
 
