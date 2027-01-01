@@ -104,7 +104,7 @@ The exe has no code signing certificate, so Windows may show "Windows protected 
 - GitHub signs where the file came from. Check it with [GitHub CLI](https://cli.github.com): `gh attestation verify BudsBar.exe --repo megatocha/BudsBar`
 - The SHA-256 is in the description of every release. Compare it with `Get-FileHash BudsBar.exe`
 - Since version 0.6.0 you can build the same file yourself, byte for byte: get the code of the release, run `./build.ps1` and compare the SHA-256. The version of Rust has to be the one in the description of the release.
-- Some antiviruses may call it a trojan. Microsoft used to name it `Wacatac` with `!ml` at the end, which is a guess of machine learning and not a known virus. It has checked version 0.7.4 and removed the detection, but may flag a new version again. Every release goes through VirusTotal, and what it said is in the [log of the release](https://github.com/megatocha/BudsBar/actions/workflows/release.yml). If Defender has removed the file, this is the likely reason.
+- Some antivirus engines may report the program as a trojan. These are false positives. Microsoft Defender detected earlier versions as `Wacatac` with the suffix `!ml`, which denotes a machine learning verdict rather than a known virus. Microsoft has reviewed version 0.7.4 and removed the detection. Later versions may be detected again. Every release is scanned on VirusTotal, and the result is available in the [release log](https://github.com/megatocha/BudsBar/actions/workflows/release.yml). If Defender has removed the file, this is the most likely reason.
 - It doesn't ask for administrator rights and doesn't inject anything into other programs.
 
 ### Scoop
